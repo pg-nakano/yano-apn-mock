@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>矢野経済 AIチャット — MR購入導線（PROJECT GROUP スタイル）</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --sub:#6b7280; --faint:#9aa0a8;
+    --line:#e6e8ec; --panel:#f7f8fa;
+    --red:#e0002d; --red-bg:#fff2f4;
+    --free:#0e7c5a; --free-bg:#e7f6ef;
+    --slide-w:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#eceef1;color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .stage{padding:28px 20px;display:flex;justify-content:center}
+
+  /* ===== スライド枠（PROJECT GROUP ハウススタイル） ===== */
+  .slide{width:100%;max-width:var(--slide-w);aspect-ratio:16/9;background:#fff;
+    border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.10);
+    padding:34px 48px 52px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .slide .top{display:flex;align-items:flex-start;justify-content:space-between}
+  .tag{font-size:12px;letter-spacing:.06em;color:var(--faint)}
+  .logo{display:flex;align-items:center;gap:8px}
+  .logo svg{display:block}
+  .logo .wm{font-weight:800;font-size:14px;letter-spacing:.34em;color:var(--ink)}
+  .title{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .title .bar{width:6px;height:30px;background:var(--ink);border-radius:1px}
+  .title h1{font-size:27px;font-weight:800;letter-spacing:.01em}
+  .title h1 .em{color:var(--red)}
+  .lead{color:var(--sub);font-size:15px;margin:9px 0 0 18px}
+
+  .cols{flex:1;display:flex;gap:36px;margin-top:20px;min-height:0}
+  .left{flex:1;min-width:0;display:flex;flex-direction:column}
+  .points{list-style:none;margin-top:6px}
+  .points li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .points li:before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;background:var(--ink);border-radius:50%}
+  .points li b{font-weight:800}
+  .points li .em{color:var(--red);font-weight:800}
+  .kicker{font-size:12px;color:var(--faint);letter-spacing:.04em;margin-bottom:2px}
+  .demo-note{margin-top:18px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);
+    border-radius:8px;font-size:12.5px;color:var(--sub)}
+  .demo-note b{color:var(--ink)}
+
+  /* ===== 右カラム：アプリ画面 ===== */
+  .right{flex:0 0 456px;max-width:456px;display:flex;flex-direction:column;padding-bottom:10px}
+  .app{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .app header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .app header .nm{font-weight:800;font-size:14px;letter-spacing:.02em}
+  .app header .nm i{color:var(--red);font-style:normal;margin-right:5px}
+  .app header .badge{margin-left:auto;font-size:11px;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:20px}
+  .chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:16px;background:#fbfbfc}
+  .row{display:flex;gap:9px;align-items:flex-start}
+  .row.user{flex-direction:row-reverse}
+  .av{width:30px;height:30px;border-radius:50%;flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff}
+  .av.ai{background:var(--ink)} .av.user{background:#9aa0a8}
+  .bubble{max-width:82%;padding:11px 14px;border-radius:13px;font-size:13.5px}
+  .user .bubble{background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+  .ai .bubble{background:#f1f2f4;border-bottom-left-radius:4px}
+  .ai .bubble .tag2{display:inline-block;font-size:10.5px;font-weight:800;color:var(--free);background:var(--free-bg);padding:2px 8px;border-radius:5px;margin-bottom:8px}
+  .ai .bubble p{margin:6px 0}
+  .ai .bubble .num{color:var(--red);font-weight:800}
+
+  /* 購入導線カード（レポート本体への誘導） */
+  .funnel{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .funnel .fhead{background:var(--red);color:#fff;padding:9px 13px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .funnel .fbody{padding:11px 13px;background:var(--red-bg)}
+  .funnel .flead{font-size:12.5px;color:#7a1020;margin-bottom:9px}
+  .ref{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px}
+  .ref .loc{font-size:11px;color:var(--red);font-weight:800}
+  .ref .ttl{font-size:13px;font-weight:800;margin:2px 0 3px}
+  .ref .gloss{font-size:12px;color:var(--sub)}
+  .ref .fig{display:inline-block;font-size:11px;background:var(--panel);color:#555;border:1px solid var(--line);padding:2px 7px;border-radius:5px;margin-top:6px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:11px;border-radius:9px;text-decoration:none;margin-top:4px}
+  .cta small{display:block;font-weight:400;font-size:10.5px;opacity:.85;margin-top:2px}
+
+  .suggest{padding:13px 16px;border-top:1px solid var(--line);background:#fff}
+  .suggest .t{font-size:11px;color:var(--faint);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:20px;cursor:pointer;transition:.15s}
+  .chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .inputbar{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--line);background:#fff}
+  .inputbar input{flex:1;border:1px solid var(--line);border-radius:22px;padding:9px 15px;font-size:13.5px;outline:none}
+  .inputbar input:focus{border-color:var(--ink)}
+  .inputbar button{background:var(--ink);color:#fff;border:0;border-radius:22px;padding:0 18px;font-weight:800;cursor:pointer}
+  .typing{display:flex;gap:4px;padding:4px 2px}
+  .typing span{width:7px;height:7px;background:#b4b8bf;border-radius:50%;animation:b 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s} .typing span:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+  /* ===== フッター ===== */
+  .foot{position:absolute;left:48px;right:48px;bottom:14px;display:flex;justify-content:space-between;
+    align-items:center;font-size:10.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:8px}
+
+  @media (max-width:900px){
+    .slide{aspect-ratio:auto;padding:24px 20px 0}
+    .cols{flex-direction:column;gap:22px}
+    .right{flex:none;max-width:none}
+    .app{height:600px}
+    .foot{position:static;left:auto;right:auto;bottom:auto;margin-top:18px}
+    .title h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="slide">
+    <!-- 上部：セクションタグ ＋ PROJECTロゴ -->
+    <div class="top">
+      <div class="tag">補足資料｜MRへの購入導線（AIチャット デモ）</div>
+      <div class="logo">
+        <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">
+          <polygon points="0,0 26,0 13,13" fill="#1a1a1a"/>
+          <polygon points="7,0 19,0 13,6" fill="#fff"/>
+        </svg>
+        <span class="wm">PROJECT</span>
+      </div>
+    </div>
+
+    <!-- 見出し（縦バー） -->
+    <div class="title"><span class="bar"></span>
+      <h1>無料AIチャットから、<span class="em">レポート本体</span>への購入導線</h1>
+    </div>
+    <div class="lead">PR/SR の収録範囲で即回答しつつ、本編（MR）にしかない図表・個票へ自然に誘導する。</div>
+
+    <div class="cols">
+      <!-- 左：説明（提案スライド調） -->
+      <div class="left">
+        <div class="kicker">この画面の見どころ</div>
+        <ul class="points">
+          <li>無料プランは <b>PR/SR の収録範囲</b>で、市場の数字をサクッと即回答</li>
+          <li>回答直下に<b>「本編レポートではここまで読めます」</b>カードを提示</li>
+          <li>図表番号・個票ページ（p.XX）まで具体化し、<span class="em">No.3958 の購入／プロプラン</span>へ誘導</li>
+          <li>目次直リンクではなく、<b>文脈に沿った質問レコメンド</b>から本編へ橋渡し</li>
+        </ul>
+        <div class="demo-note">
+          <b>▶ 右のデモは実データで動作します。</b>質問例をタップすると、無料回答＋本編への購入導線カードが表示されます（データは No.3958「APN」レポート実物に基づく）。
+        </div>
+      </div>
+
+      <!-- 右：アプリ画面 -->
+      <div class="right">
+        <div class="app">
+          <header>
+            <span class="nm"><i>▮</i>矢野経済 AIチャット</span>
+            <span class="badge">無料プラン（PR/SR相当）</span>
+          </header>
+          <div class="chat" id="chat">
+            <div class="row ai">
+              <div class="av ai">AI</div>
+              <div class="bubble">
+                市場・業界の数字をサクッとお調べします。例えば「APN（オール光ネットワーク）の普及はどうなる？」など、気になるテーマを聞いてください。
+              </div>
+            </div>
+          </div>
+          <div class="suggest">
+            <div class="t">▼ 質問例（タップで送信・実データで動きます）</div>
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="inputbar">
+            <input id="inp" placeholder="質問を入力…（上の例をタップでもOK）">
+            <button onclick="ask(document.getElementById('inp').value)">送信</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Copyright © 2026 PROJECT GROUP Inc. All Rights Reserved.</span>
+      <span>矢野経済 AIチャット</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// === 実データ: 無料層(PR/SR)で答えられる範囲 + MR目次への導線マッピング（内容は現行モックと同一） ===
+const QA = [
+  {
+    q:"APNの普及はどうなる？",
+    a:[`現時点で<span class="num">3つの普及シナリオ</span>が描かれています。`,
+       `①低位＝大手データセンター中心にとどまる ②中位＝通信キャリアの基地局・拠点へ普及（拠点<span class="num">5,000程度</span>） ③高位＝一般企業にも普及し街中のマイクロDCへ（拠点<span class="num">50,000程度／2040年</span>）。`,
+       `普及の決め手は「ユースケースの発掘」というのが業界共通の見解です。`],
+    funnel:{
+      lead:"各シナリオの前提・拠点数の年次予測・根拠データは本編に収録：",
+      refs:[
+        {loc:"今後の展望 3.3｜p.73–80",ttl:"APNの普及シナリオ",gloss:"3シナリオを年次×拠点数で予測した根拠と前提条件",fig:"図表25 拠点数の増加イメージ"},
+        {loc:"今後の展望 3.3.1｜p.73",ttl:"総務省の描くAPN発展イメージ",gloss:"国が想定する2つのユースケース",fig:"図表22・23 想定ユースケース"}
+      ]}
+  },
+  {
+    q:"APNは今どれくらい使われてる？",
+    a:[`NTTドコモビジネスの「APN専用線プラン powered by IOWN」が2024年3月開始で、回線数は既に<span class="num">1,300回線（起点・終点別）を突破</span>しています。`,
+       `AI需要の高まりからデータセンター間用途で実需が立ち上がっており、その意味でAPNは「既に現実のもの」と言えます。`],
+    funnel:{
+      lead:"各社が具体的に何をやっているか（企業個票6社）は本編が独自収録：",
+      refs:[
+        {loc:"個票｜p.83",ttl:"NTTドコモビジネス",gloss:"3,000km超の2拠点間AIモデル学習実証、RDMA転送ツールなど実装の中身",fig:"図表27 3,000kmの超遠距離AI学習環境"},
+        {loc:"個票｜p.91–123",ttl:"NEC / 1FINITY / 沖電気 / 住友電気 / 古河電気",gloss:"主要5社の製品・ロードマップ・ユースケースを社別に解説",fig:"図表31–52（各社製品群）"}
+      ]}
+  },
+  {
+    q:"普及のカギ「ユースケース」って具体的に？",
+    a:[`回線を使う一般企業側でのビジネスイメージが「ほとんど検討されていない」のが現状で、ここの発掘が普及を左右します。`,
+       `逆に言えば、来るべき社会変化に備え一般企業も<span class="num">事業イメージを検討すべき時期</span>に来ている、というのが調査の結論です。`],
+    funnel:{
+      lead:"実在する具体ユースケースは各社個票の「4.ユースケース」に集約：",
+      refs:[
+        {loc:"個票 住友電気｜p.115",ttl:"AI支援エンターテインメント ILM",gloss:"遠隔ライブ演奏など低遅延を活かした実利用例",fig:"図表47 変換遅延と追従遅延の関係"},
+        {loc:"個票 NEC｜p.95",ttl:"リアルタイム顔認証実証",gloss:"多様なユースケースを支えるネットワーク構成",fig:"図表34・35"}
+      ]}
+  },
+  {
+    q:"APNと地方創生の関係は？",
+    a:[`電力需要が急増するなか「ワット・ビット連携官民懇談会」が立ち上がり、電力に余裕のある<span class="num">地方へ分散データセンターを展開しAPNで結ぶ</span>構想が議論されています。`,
+       `通信インフラ整備は電力インフラよりリードタイム・コストが小さいのが論拠です。`],
+    funnel:{
+      lead:"政策動向（総務省8施策）と地方創生の論点は本編で逐条解説：",
+      refs:[
+        {loc:"今後の展望 3.1｜p.71",ttl:"地方創生とAPN",gloss:"分散DC構想の意義と、海外資本DCを巡る懐疑論まで踏み込んだ考察",fig:"—"},
+        {loc:"今後の展望 2.1｜p.57–68",ttl:"我が国政府の取組（8施策）",gloss:"Beyond5G戦略〜令和8年度総務省予算まで時系列で整理",fig:"図表14–20"}
+      ]}
+  },
+  {
+    q:"IOWNとAPNの違いがわからない",
+    a:[`IOWNはNTT主導の構想全体で、APN（オール光ネットワーク）はその中核をなす通信レイヤーです。`,
+       `IOWNロードマップでは<span class="num">1.0＝DC間の光化</span>→2.0以降はコンピューティング側（ボード間・チップ間配線の光化＝3.0/4.0）へと範囲が広がります。`],
+    funnel:{
+      lead:"構想の定義・ロードマップ・APNの位置づけは本編「APN概況」で体系化：",
+      refs:[
+        {loc:"APN概況 2｜p.24–28",ttl:"IOWN構想とは",gloss:"定義・背景・構成要素、Global Forum、展開状況",fig:"図表3・4・5"},
+        {loc:"APN概況 4｜p.35–44",ttl:"フォトニクス・コンピューティング / 光電融合（PEC）",gloss:"光化による計算基盤の刷新を技術解説",fig:"図表8–13"}
+      ]}
+  }
+];
+
+const chat=document.getElementById('chat');
+const chips=document.getElementById('chips');
+QA.forEach(x=>{const c=document.createElement('div');c.className='chip';c.textContent=x.q;c.onclick=()=>ask(x.q);chips.appendChild(c);});
+
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function scroll(){chat.scrollTop=chat.scrollHeight;}
+
+function addUser(t){
+  chat.appendChild(el(`<div class="row user"><div class="av user">あ</div><div class="bubble">${t}</div></div>`));scroll();
+}
+function addTyping(){
+  const n=el(`<div class="row ai" id="typing"><div class="av ai">AI</div><div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div></div>`);
+  chat.appendChild(n);scroll();return n;
+}
+function buildFunnel(f){
+  const refs=f.refs.map(r=>`
+    <div class="ref">
+      <div class="loc">📄 ${r.loc}</div>
+      <div class="ttl">${r.ttl}</div>
+      <div class="gloss">${r.gloss}</div>
+      ${r.fig!=='—'?`<span class="fig">📊 ${r.fig}</span>`:''}
+    </div>`).join('');
+  return `
+  <div class="funnel">
+    <div class="fhead">🔓 本編レポート（149p）ではここまで読めます</div>
+    <div class="fbody">
+      <div class="flead">${f.lead}</div>
+      ${refs}
+      <a class="cta" href="#" onclick="alert('（デモ）購入ページ／MS事典プランへ遷移');return false;">
+        本編レポート No.3958 を購入する
+        <small>または プロプラン（マーケットシェア事典付き）にアップグレード</small>
+      </a>
+    </div>
+  </div>`;
+}
+function ask(q){
+  q=(q||'').trim();if(!q)return;
+  document.getElementById('inp').value='';
+  addUser(q);
+  const hit=QA.find(x=>x.q===q)||QA.find(x=>q.includes('普及')&&x.q.includes('普及'))||null;
+  const t=addTyping();
+  setTimeout(()=>{
+    t.remove();
+    if(hit){
+      const body=`<span class="tag2">🟢 無料プランで回答（PR/SR収録範囲）</span>`+hit.a.map(p=>`<p>${p}</p>`).join('')+buildFunnel(hit.funnel);
+      chat.appendChild(el(`<div class="row ai"><div class="av ai">AI</div><div class="bubble">${body}</div></div>`));
+    }else{
+      chat.appendChild(el(`<div class="row ai"><div class="av ai">AI</div><div class="bubble">そのテーマはデモ未収録です。上の質問例からお試しください 🙏</div></div>`));
+    }
+    scroll();
+  },650);
+}
+</script>
+</body>
+</html>
